@@ -166,4 +166,13 @@ nav:
       - "p06 · Samba, Acceso Remoto, UFW y Dominio RA6 (Enunciado)": practicas/p06-ra6-recursos-samba-acceso-remoto-cortafuegos-dominio-enunciado.md
       - "p07 · Documentación, Correo, SFTP y Utilidades RA7 (Enunciado)": practicas/p07-ra7-documentacion-markdown-correo-transferencia-utilidades-enunciado.md
       - "p08 · Catálogo de Tareas Entregables del Curso": practicas/p08-tareas-curso-aula-virtual-enunciado.md
+  - RAIDs:
+      - "Índice de guías RAID": RAIDs/index.md
+      - "Preparar la VM y los 7 discos": RAIDs/preparacion-virtualbox.md
+      - "Linux por comandos":
+          - "0 · Preparar e instalar mdadm": RAIDs/linux-comandos/00-preparar.md
+          - "1 · RAID 0": RAIDs/linux-comandos/01-raid0.md
+          - "2 · RAID 1 + fallo": RAIDs/linux-comandos/02-raid1.md
+          - "3 · RAID 5 + fallo": RAIDs/linux-comandos/03-raid5.md
+          - "4 · Reiniciar y comprobar": RAIDs/linux-comandos/04-comprobacion.md
   - Registro: log.md

@@ -2,12 +2,22 @@
 title: "Registro Cronológico (Log)"
 tipo: "indice"
 publicar: true
-ultima_revision: "2026-11-15"
+ultima_revision: "2026-12-14"
 ---
 
 # Registro Cronológico (`log.md`)
 
 Bitácora de operaciones (*ingest*, *compile*, *lint*, *publish*) ejecutadas sobre la base de conocimiento `wikiSI`, siguiendo el patrón LLM Wiki.
+
+---
+
+## [2026-12-14] Nueva sección RAIDs · Escenario 1: Linux por comandos (`mdadm`)
+
+- **Tipo:** `compile` · `publish`
+- **Resumen:**
+  - Creada la carpeta `wiki/RAIDs/` con su índice, la página de preparación de la VM y los 7 discos en VirtualBox y la guía completa de **Linux por comandos** (`linux-comandos/00`–`04`): RAID 0, RAID 1 y RAID 5 persistentes (`mdadm.conf`, `update-initramfs`, `fstab` por UUID con `nofail`), simulación de fallo y reconstrucción en RAID 1 y RAID 5, y comprobación tras reiniciar.
+  - 60 capturas reales en `wiki/RAIDs/img/linux/` (Debian 13 Cinnamon ARM64 sobre VirtualBox 7.2), con las zonas clave recuadradas.
+  - Pendiente: escenarios 2 (Webmin) y 3 (Windows 11 · Espacios de almacenamiento).
 
 ---
 
