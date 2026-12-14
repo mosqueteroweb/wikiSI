@@ -19,7 +19,7 @@ Tres escenarios, cada uno en **su propia máquina virtual de VirtualBox**, para 
 | Escenario | Sistema | Herramienta | Guías |
 | :--- | :--- | :--- | :--- |
 | **1 · Linux por comandos** | Debian 13 / Linux Mint | `mdadm`, `mkfs`, `/etc/fstab` | [Empezar](linux-comandos/00-preparar.md) |
-| **2 · Linux con Webmin** | Debian 13 / Linux Mint | Webmin (navegador) | *Próximamente* |
+| **2 · Linux con Webmin** | Debian 13 / Linux Mint | Webmin (navegador) | [Empezar](webmin/00-instalar.md) |
 | **3 · Windows 11 gráfico** | Windows 11 | Espacios de almacenamiento | *Próximamente* |
 
 Antes de cualquiera de ellos, prepara los discos: [Preparar la VM y los 7 discos en VirtualBox](preparacion-virtualbox.md).
@@ -50,7 +50,7 @@ Solo se enciende **una VM a la vez**, así que el consumo queda muy por debajo d
 | VM | SO invitado | RAM asignada | vCPUs | Discos virtuales | Adaptador de red |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `RAID-Debian` | Debian 13 (Cinnamon) o Linux Mint | 4096 MB | 2 | 20 GB sistema + **7 × 5 GB** (VDI dinámicos) | NAT |
-| `RAID-Webmin` | Debian 13 (Cinnamon) o Linux Mint | 4096 MB | 2 | 20 GB sistema + **7 × 5 GB** | NAT con reenvío del puerto 10000 |
+| `RAID-Webmin` | Debian 13 (Cinnamon) o Linux Mint | 4096 MB | 2 | 20 GB sistema + **7 × 5 GB** | NAT (Webmin se abre dentro de la VM en https://localhost:10000) |
 | `RAID-Win11` | Windows 11 | 4096 MB | 2 | 64 GB sistema + **7 × 5 GB** | NAT |
 
 Reparto de los 7 discos de datos en cada VM:

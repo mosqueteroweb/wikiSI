@@ -57,3 +57,10 @@ nav:
       - "2 · RAID 1 + fallo": linux-comandos/02-raid1.md
       - "3 · RAID 5 + fallo": linux-comandos/03-raid5.md
       - "4 · Reiniciar y comprobar": linux-comandos/04-comprobacion.md
+  - "Linux con Webmin":
+      - "0 · Instalar Webmin": webmin/00-instalar.md
+      - "1 · Instalar mdadm": webmin/01-mdadm.md
+      - "2 · RAID 0": webmin/02-raid0.md
+      - "3 · RAID 1 + fallo": webmin/03-raid1.md
+      - "4 · RAID 5 + fallo": webmin/04-raid5.md
+      - "5 · Permisos, reinicio y comprobación": webmin/05-comprobar.md
