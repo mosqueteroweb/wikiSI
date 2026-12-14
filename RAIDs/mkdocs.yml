@@ -1,0 +1,59 @@
+site_name: "Guías RAID 0, 1 y 5 paso a paso"
+site_description: "RAID 0, 1 y 5 persistentes en Linux (comandos y Webmin) y Windows 11, con capturas de cada paso."
+site_author: "Pedro Mosqueteroweb"
+site_url: "https://mosqueteroweb.github.io/wikiSI/RAIDs/"
+repo_url: "https://github.com/mosqueteroweb/wikiSI"
+repo_name: "mosqueteroweb/wikiSI"
+docs_dir: docs
+site_dir: ../site/RAIDs
+copyright: "Copyright &copy; 2026 Pedro Mosqueteroweb (@mosqueteroweb)"
+
+theme:
+  name: material
+  language: es
+  logo: assets/logo_mosqueteroweb.png
+  favicon: assets/logo_mosqueteroweb.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Cambiar a modo claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - "Inicio": index.md
+  - "Preparar la VM y los 7 discos": preparacion-virtualbox.md
+  - "Linux por comandos":
+      - "0 · Preparar e instalar mdadm": linux-comandos/00-preparar.md
+      - "1 · RAID 0": linux-comandos/01-raid0.md
+      - "2 · RAID 1 + fallo": linux-comandos/02-raid1.md
+      - "3 · RAID 5 + fallo": linux-comandos/03-raid5.md
+      - "4 · Reiniciar y comprobar": linux-comandos/04-comprobacion.md

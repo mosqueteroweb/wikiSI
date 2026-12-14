@@ -35,6 +35,9 @@ jobs:
       - name: Compilar wiki con MkDocs (filtrando publicar:false)
         run: mkdocs build --strict
 
+      - name: Compilar guías RAID (web aparte en /RAIDs/)
+        run: mkdocs build --strict -f RAIDs/mkdocs.yml
+
       - name: Subir artefacto para GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
