@@ -28,7 +28,7 @@ Antes de cualquiera de ellos, prepara los discos: [Preparar la VM y los 7 discos
 
 ## Los tres niveles en una tabla
 
-![Comparativa visual de niveles RAID 0, 1, 5 y 10](../assets/ra3-niveles-raid-0-1-5-10.svg)
+![Comparativa visual de niveles RAID 0, 1, 5 y 10](assets/ra3-niveles-raid-0-1-5-10.svg)
 
 | Nivel | Nombre | Discos en estas guías | Capacidad útil (discos de 5 GB) | ¿Aguanta que falle un disco? | En Windows se llama |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -39,7 +39,7 @@ Antes de cualquiera de ellos, prepara los discos: [Preparar la VM y los 7 discos
 !!! danger "Un RAID no es una copia de seguridad"
     RAID 1 y RAID 5 te protegen de la **avería de un disco**. Si borras un fichero, lo cifra un *ransomware* o se corrompe el sistema de archivos, el daño se copia al instante a todos los discos del conjunto. Las copias de seguridad siguen siendo obligatorias.
 
-Repaso teórico completo: [RA3 · Discos, LVM y RAID](../conceptos/ra3-particiones-lvm-raid-administracion-discos.md).
+Repaso teórico completo: [RA3 · Discos, LVM y RAID](https://mosqueteroweb.github.io/wikiSI/conceptos/ra3-particiones-lvm-raid-administracion-discos/).
 
 ---
 
