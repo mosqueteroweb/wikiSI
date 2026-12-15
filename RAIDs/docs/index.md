@@ -20,7 +20,7 @@ Tres escenarios, cada uno en **su propia máquina virtual de VirtualBox**, para 
 | :--- | :--- | :--- | :--- |
 | **1 · Linux por comandos** | Debian 13 / Linux Mint | `mdadm`, `mkfs`, `/etc/fstab` | [Empezar](linux-comandos/00-preparar.md) |
 | **2 · Linux con Webmin** | Debian 13 / Linux Mint | Webmin (navegador) | [Empezar](webmin/00-instalar.md) |
-| **3 · Windows 11 gráfico** | Windows 11 | Espacios de almacenamiento | *Próximamente* |
+| **3 · Windows 11 gráfico** | Windows 11 | Espacios de almacenamiento | [Empezar](windows/00-preparar.md) |
 
 Antes de cualquiera de ellos, prepara los discos: [Preparar la VM y los 7 discos en VirtualBox](preparacion-virtualbox.md).
 

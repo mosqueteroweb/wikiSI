@@ -64,3 +64,9 @@ nav:
       - "3 · RAID 1 + fallo": webmin/03-raid1.md
       - "4 · RAID 5 + fallo": webmin/04-raid5.md
       - "5 · Permisos, reinicio y comprobación": webmin/05-comprobar.md
+  - "Windows 11 gráfico":
+      - "0 · Preparar y abrir Espacios de almacenamiento": windows/00-preparar.md
+      - "1 · RAID 0 (simple)": windows/01-raid0.md
+      - "2 · RAID 1 (reflejo) + fallo": windows/02-raid1.md
+      - "3 · RAID 5 (paridad) + fallo": windows/03-raid5.md
+      - "4 · Datos, reinicio y comprobación": windows/04-comprobar.md
