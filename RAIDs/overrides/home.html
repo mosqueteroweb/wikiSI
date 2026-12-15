@@ -52,18 +52,18 @@
         <div class="rd-group" data-nivel="5">
           <div class="rd-disk" style="--d:4">
             <span class="rd-disk__label">Disco 5</span>
-            <i style="--o:0">C1</i><i style="--o:3">C3</i><i class="p" style="--o:6">P</i><i style="--o:9">C7</i>
+            <i style="--o:0">C1</i><i style="--o:3">C3</i><i class="p" style="--o:6" title="Paridad de C5 y C6">P5+6</i><i style="--o:9">C7</i>
           </div>
           <div class="rd-disk rd-disk--falla" style="--d:5">
             <span class="rd-disk__label">Disco 6</span>
-            <i style="--o:1">C2</i><i class="p" style="--o:4">P</i><i style="--o:7">C5</i><i style="--o:10">C8</i>
+            <i style="--o:1">C2</i><i class="p" style="--o:4" title="Paridad de C3 y C4">P3+4</i><i style="--o:7">C5</i><i style="--o:10">C8</i>
           </div>
           <div class="rd-disk" style="--d:6">
             <span class="rd-disk__label">Disco 7</span>
-            <i class="p" style="--o:2">P</i><i style="--o:5">C4</i><i style="--o:8">C6</i><i class="p" style="--o:11">P</i>
+            <i class="p" style="--o:2" title="Paridad de C1 y C2">P1+2</i><i style="--o:5">C4</i><i style="--o:8">C6</i><i class="p" style="--o:11" title="Paridad de C7 y C8">P7+8</i>
           </div>
           <p class="rd-group__name">RAID 5</p>
-          <p class="rd-group__desc">Bloques más paridad (P) que va rotando: pierdes un disco de tres en capacidad.</p>
+          <p class="rd-group__desc">Cada fila guarda dos bloques y su paridad (P), que cambia de disco: pierdes un disco de tres en capacidad.</p>
           <p class="rd-group__fallo">Recalcula lo que falta con la paridad.</p>
         </div>
       </div>
@@ -71,6 +71,26 @@
         <button type="button" class="rd-btn rd-btn--fallo" aria-pressed="false" data-accion="fallo">Romper un disco de cada RAID</button>
         <span class="rd-disks__status" aria-live="polite">Los tres conjuntos están sanos.</span>
       </figcaption>
+      <details class="rd-explica" id="explica-bloques">
+        <summary>¿Qué son los bloques y las P?</summary>
+        <p>El RAID no ve archivos. Corta el volumen en <strong>bloques</strong> de tamaño fijo
+          (512 KiB por defecto en <code>mdadm</code>; Webmin lo llama «tamaño del pedazo») y los reparte entre los discos.
+          C1, C2, C3… son trozos seguidos del volumen: un archivo grande ocupa varios y en un bloque caben varios archivos pequeños.</p>
+        <p>Cada fila es una <strong>franja</strong>. En RAID 5, cada franja guarda dos bloques de datos y su
+          <strong>paridad</strong>: P1+2 es la suma bit a bit sin acarreo (XOR) de C1 y C2. La paridad cambia de disco en cada franja
+          para que ningún disco cargue con todas.</p>
+        <p>Si falla el Disco 6, cada franja recupera lo que le falta con los otros dos discos:</p>
+        <table>
+          <thead><tr><th>Franja</th><th>Falta</th><th>Se recalcula con</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>C2</td><td>C1 y P1+2</td></tr>
+            <tr><td>2</td><td>P3+4</td><td>C3 y C4 (se vuelve a calcular)</td></tr>
+            <tr><td>3</td><td>C5</td><td>C6 y P5+6</td></tr>
+            <tr><td>4</td><td>C8</td><td>C7 y P7+8</td></tr>
+          </tbody>
+        </table>
+        <p>Si fallan dos discos, en cada franja faltan dos de tres bloques y ya no se puede reconstruir nada.</p>
+      </details>
     </figure>
   </div>
 </section>
@@ -105,6 +125,55 @@
           </li>
         {%- endif -%}
       {%- endfor -%}
+    </ol>
+  </section>
+
+  <section class="rd-decide" id="decisiones" aria-labelledby="rd-decide-title">
+    <h2 id="rd-decide-title">Qué decidir antes de montar un RAID</h2>
+    <p class="rd-routes__intro">Sirve para cualquier sistema operativo. Primero, el nivel:</p>
+
+    <div class="rd-tree" role="group" aria-label="Árbol para elegir el nivel de RAID">
+      <div class="rd-q">¿Puedes perder estos datos si se rompe un disco?</div>
+      <div class="rd-branches">
+        <div class="rd-branch">
+          <span class="rd-a">Sí: son temporales o tienes copia</span>
+          <div class="rd-leaf" data-nivel="0"><b>RAID 0</b><span>Suma la capacidad y la velocidad de 2 o más discos.</span></div>
+        </div>
+        <div class="rd-branch">
+          <span class="rd-a">No</span>
+          <div class="rd-q">¿Cuántos discos tienes?</div>
+          <div class="rd-branches">
+            <div class="rd-branch">
+              <span class="rd-a">2</span>
+              <div class="rd-leaf" data-nivel="1"><b>RAID 1</b><span>Una copia en cada disco. Útil: la de 1 disco.</span></div>
+            </div>
+            <div class="rd-branch">
+              <span class="rd-a">3 o más</span>
+              <div class="rd-q">¿Qué pesa más?</div>
+              <div class="rd-branches">
+                <div class="rd-branch">
+                  <span class="rd-a">Aprovechar el espacio</span>
+                  <div class="rd-leaf" data-nivel="5"><b>RAID 5</b><span>Pierdes 1 disco en paridad. Escribe y reconstruye más despacio.</span></div>
+                </div>
+                <div class="rd-branch">
+                  <span class="rd-a">Sencillez y rapidez al escribir</span>
+                  <div class="rd-leaf" data-nivel="1"><b>RAID 1</b><span>Espejo de 2 discos (o de 3, con dos copias de más).</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="rd-routes__intro">Y después, en este orden:</p>
+    <ol class="rd-checklist">
+      <li><b>Los discos.</b> Del mismo tamaño y vacíos: el RAID usa la capacidad del más pequeño en todos y borra lo que tengan.</li>
+      <li><b>Quién hace el RAID.</b> El sistema operativo (RAID por software, como en estas guías) o una controladora de hardware. No se mezclan.</li>
+      <li><b>Formato y nombre.</b> Sistema de archivos (ext4, NTFS…) y dónde aparece: carpeta de montaje o letra de unidad.</li>
+      <li><b>Que vuelva tras reiniciar.</b> Comprobar que el RAID se monta solo al arrancar; en Linux hay que dejarlo escrito en la configuración.</li>
+      <li><b>Qué hacer cuando falle un disco.</b> Cómo te enteras, cómo cambias el disco y cómo se reconstruye. Mejor ensayarlo antes, como en las guías.</li>
+      <li><b>La copia de seguridad.</b> El RAID no la sustituye: un borrado o un virus se copian al instante a todos los discos.</li>
     </ol>
   </section>
   {{ page.content }}

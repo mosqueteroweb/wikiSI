@@ -15,6 +15,9 @@ ultima_revision: "2026-12-15"
 
 Un espacio de **Paridad** reparte los datos y la información de paridad entre todos los discos, como un **RAID 5**. Necesita al menos **3 discos** y aguanta que falle **uno**.
 
+!!! tip "Cómo se reparten los datos y la paridad"
+    El dibujo de la [portada](../index.md#bloques) explica qué son los bloques, las franjas y la paridad, y cómo se recupera un disco perdido.
+
 | Grupo | Espacio | Discos | Letra | Tamaño del espacio |
 | :--- | :--- | :--- | :---: | :---: |
 | Grupo RAID5 | RAID5 | Disco 5 + 6 + 7 | G: | 8 GB (ocupa 12 GB con la paridad) |

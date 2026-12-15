@@ -31,7 +31,14 @@
     });
   }
 
-  function iniciar() { etiquetar(); fallo(); }
+  function abrirExplicacion() {
+    if (location.hash === "#bloques") {
+      var d = document.getElementById("explica-bloques");
+      if (d) { d.open = true; d.scrollIntoView(); }
+    }
+  }
+
+  function iniciar() { etiquetar(); fallo(); abrirExplicacion(); }
   if (window.document$) document$.subscribe(iniciar);
   else document.addEventListener("DOMContentLoaded", iniciar);
 })();

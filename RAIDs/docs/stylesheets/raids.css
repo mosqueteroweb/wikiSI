@@ -219,8 +219,9 @@ body { -webkit-font-smoothing: antialiased; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 2.4rem;
-  align-items: center;
+  align-items: start;
 }
+.rd-hero__text { padding-top: 1.4rem; }
 .rd-hero h1 {
   font: 800 2.55rem/1.02 var(--rd-ancho);
   font-stretch: 122%;
@@ -363,3 +364,65 @@ body { -webkit-font-smoothing: antialiased; }
 [data-md-color-scheme="slate"] .rd-route__head { background: #0c1118; color: var(--rd-tinta); }
 [data-md-color-scheme="slate"] .md-typeset .rd-route__head h3 { color: var(--rd-tinta); }
 [data-md-color-scheme="slate"] .md-typeset .rd-route__head .rd-btn { color: #0c1118; background: var(--rd-tinta); border-color: var(--rd-tinta); }
+
+/* ---------- Desplegable de bloques y paridad ---------- */
+.rd-explica { margin-top: 1.2rem; font-size: .74rem; line-height: 1.55; color: var(--rd-tinta); max-width: 40rem; }
+.rd-explica summary { cursor: pointer; font-weight: 600; color: var(--rd-r5); }
+.rd-explica summary:focus-visible { outline: 3px solid var(--rd-r0); outline-offset: 2px; }
+.rd-explica p { margin: .6em 0; }
+.rd-explica code { font-size: .9em; }
+.rd-explica table { border-collapse: collapse; margin: .4em 0; font-size: .7rem; }
+.rd-explica th, .rd-explica td { padding: .25em .8em .25em 0; text-align: left; border-bottom: 1px solid var(--rd-linea); }
+.rd-explica th { font-weight: 600; color: var(--rd-suave); }
+
+/* ---------- Qué decidir: árbol ---------- */
+.rd-decide { margin-top: 3rem; }
+.rd-tree { margin: 1.2rem 0 2rem; overflow-x: auto; padding-bottom: .4rem; }
+.rd-q {
+  display: inline-block;
+  padding: .55rem .9rem;
+  font: 700 .8rem/1.3 var(--rd-ancho); font-stretch: 105%;
+  color: var(--rd-tinta);
+  background: var(--rd-hoja);
+  border: 2px solid var(--rd-tinta);
+  border-radius: 999px;
+}
+.rd-branches { display: flex; gap: 1rem; margin-top: .9rem; padding-top: .9rem; border-top: 2px solid var(--rd-linea); }
+.rd-branch { flex: 1 1 0; min-width: 9.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; position: relative; }
+.rd-branch::before { content: ""; position: absolute; top: calc(-.9rem - 2px); left: 1.1rem; width: 2px; height: .9rem; background: var(--rd-linea); }
+.rd-branch:has(> .rd-branches) { flex-grow: 2.2; }
+.rd-a { font-size: .68rem; font-weight: 600; color: var(--rd-suave); padding-left: .55rem; border-left: 2px solid var(--rd-linea); }
+.rd-leaf {
+  --c: var(--rd-tinta);
+  display: flex; flex-direction: column; gap: .2rem;
+  width: 100%;
+  padding: .55rem .7rem .6rem;
+  background: var(--rd-hoja);
+  border: 2px solid var(--c);
+  border-left-width: 8px;
+  border-radius: 4px;
+}
+.rd-leaf[data-nivel="0"] { --c: var(--rd-r0); }
+.rd-leaf[data-nivel="1"] { --c: var(--rd-r1); }
+.rd-leaf[data-nivel="5"] { --c: var(--rd-r5); }
+.rd-leaf b { font: 800 .95rem/1 var(--rd-ancho); font-stretch: 115%; color: var(--c); }
+.rd-leaf span { font-size: .66rem; line-height: 1.4; color: var(--rd-tinta); }
+
+/* ---------- Qué decidir: lista ordenada ---------- */
+.md-typeset ol.rd-checklist { list-style: none; margin: 1rem 0 0; padding: 0; counter-reset: paso; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem 1.4rem; max-width: none; }
+.md-typeset ol.rd-checklist li { counter-increment: paso; margin: 0; padding: 0 0 0 2.6rem; position: relative; font-size: .76rem; line-height: 1.5; }
+.md-typeset ol.rd-checklist li::before {
+  content: counter(paso);
+  position: absolute; left: 0; top: .05rem;
+  display: grid; place-items: center;
+  width: 1.9rem; height: 1.9rem;
+  font: 800 .85rem/1 var(--rd-ancho); font-stretch: 110%;
+  border: 2px solid var(--rd-tinta); border-radius: 50%;
+}
+.md-typeset ol.rd-checklist li b { display: block; font-weight: 600; }
+
+@media (max-width: 44.9375em) {
+  .rd-branches { flex-direction: column; border-top: 0; border-left: 2px solid var(--rd-linea); padding: 0 0 0 .9rem; margin-left: 1rem; }
+  .rd-branch::before { top: .55rem; left: calc(-.9rem - 2px); width: .9rem; height: 2px; }
+  .rd-branch { min-width: 0; }
+}

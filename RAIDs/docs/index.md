@@ -16,9 +16,9 @@ fuentes:
 ultima_revision: "2026-12-14"
 ---
 
-## Los tres niveles en una tabla
+<span id="bloques"></span>
 
-![Comparativa visual de niveles RAID 0, 1, 5 y 10](assets/ra3-niveles-raid-0-1-5-10.svg)
+## Los tres niveles en una tabla
 
 | Nivel | Nombre | Discos en estas guías | Capacidad útil (discos de 5 GB) | ¿Aguanta que falle un disco? | En Windows se llama |
 | :--- | :--- | :---: | :---: | :---: | :--- |

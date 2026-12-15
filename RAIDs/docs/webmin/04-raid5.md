@@ -14,6 +14,9 @@ ultima_revision: "2026-12-14"
 
 **RAID 5** reparte datos y **paridad** entre tres o más discos. Con 3 discos de 5 GB quedan **10 GB útiles** y aguanta el fallo de **un** disco cualquiera.
 
+!!! tip "Cómo se reparten los datos y la paridad"
+    El dibujo de la [portada](../index.md#bloques) explica qué son los bloques, las franjas y la paridad, y cómo se recupera un disco perdido.
+
 | Dispositivo | Discos | Capacidad útil | Montaje |
 | :--- | :--- | :---: | :--- |
 | `/dev/md2` | F + G + H | 10 GB | `/mnt/raid5` |
@@ -26,7 +29,7 @@ Elige **Redundante (RAID5)** y pulsa **Crear dispositivo de RAID de nivel**.
 
 ![Lista de niveles con Redundante (RAID5)](../img/webmin/W07-01-raid5-nivel.png)
 
-Webmin propone `/dev/md2`. Deja **Algoritmo de paridad** y **Tamaño del pedazo** por defecto, selecciona **F**, **G** y **H** (clic en F y **Mayús**+clic en H) y pulsa **Crear**.
+Webmin propone `/dev/md2`. Deja **Algoritmo de paridad** y **Tamaño del pedazo** (el tamaño de cada bloque) por defecto, selecciona **F**, **G** y **H** (clic en F y **Mayús**+clic en H) y pulsa **Crear**.
 
 ![Crear RAID5: md2, discos F, G y H](../img/webmin/W07-02-raid5-form.png)
 

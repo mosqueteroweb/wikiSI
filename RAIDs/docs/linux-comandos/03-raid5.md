@@ -18,6 +18,10 @@ ultima_revision: "2026-12-14"
 | :--- | :--- | :---: | :--- |
 | `/dev/md5` | `/dev/sdf` + `/dev/sdg` + `/dev/sdh` | 10 GB | `/mnt/raid5` |
 
+!!! tip "Cómo se reparten los datos y la paridad"
+    El dibujo de la [portada](../index.md#bloques) explica qué son los bloques, las franjas y la paridad, y cómo se recupera un disco perdido.
+
+
 ---
 
 ## Paso 1 · Crear el RAID 5
