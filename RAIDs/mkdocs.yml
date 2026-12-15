@@ -10,31 +10,39 @@ copyright: "Copyright &copy; 2026 Pedro Mosqueteroweb (@mosqueteroweb)"
 
 theme:
   name: material
+  custom_dir: overrides
+  font: false
   language: es
   logo: assets/logo_mosqueteroweb.png
   favicon: assets/logo_mosqueteroweb.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: deep orange
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Cambiar a modo oscuro
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: deep orange
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Cambiar a modo claro
   features:
+    - navigation.tabs
     - navigation.sections
     - navigation.top
     - navigation.footer
     - search.suggest
     - search.highlight
     - content.code.copy
+
+extra_css:
+  - stylesheets/raids.css
+extra_javascript:
+  - javascripts/raids.js
 
 markdown_extensions:
   - admonition

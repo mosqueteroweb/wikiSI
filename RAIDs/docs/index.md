@@ -4,26 +4,16 @@ ra: ["RA3"]
 ce: ["RA3.e", "RA3.h"]
 tipo: "indice"
 publicar: true
+template: home.html
+hide:
+  - navigation
+  - toc
 fuentes:
   - "https://raid.wiki.kernel.org/index.php/A_guide_to_mdadm"
   - "https://wiki.debian.org/SoftwareRAID"
   - "https://learn.microsoft.com/es-es/windows-server/storage/storage-spaces/overview"
   - "https://webmin.com/docs/modules/linux-raid/"
 ultima_revision: "2026-12-14"
----
-
-# RAIDs · Guías paso a paso de RAID 0, 1 y 5
-
-Tres escenarios, cada uno en **su propia máquina virtual de VirtualBox**, para crear los tres niveles RAID más usados y dejarlos **persistentes**: al reiniciar, los volúmenes vuelven a estar montados y se puede leer y escribir en ellos.
-
-| Escenario | Sistema | Herramienta | Guías |
-| :--- | :--- | :--- | :--- |
-| **1 · Linux por comandos** | Debian 13 / Linux Mint | `mdadm`, `mkfs`, `/etc/fstab` | [Empezar](linux-comandos/00-preparar.md) |
-| **2 · Linux con Webmin** | Debian 13 / Linux Mint | Webmin (navegador) | [Empezar](webmin/00-instalar.md) |
-| **3 · Windows 11 gráfico** | Windows 11 | Espacios de almacenamiento | [Empezar](windows/00-preparar.md) |
-
-Antes de cualquiera de ellos, prepara los discos: [Preparar la VM y los 7 discos en VirtualBox](preparacion-virtualbox.md).
-
 ---
 
 ## Los tres niveles en una tabla
