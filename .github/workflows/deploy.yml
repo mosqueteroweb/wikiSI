@@ -41,6 +41,10 @@ jobs:
       - name: Empaquetar guías RAID para usar sin conexión
         run: |
           mkdocs build --strict -f RAIDs/mkdocs-sin-conexion.yml
+          G=build-sin-conexion/Guias-RAID
+          find $G -name '*.map' -delete
+          rm -f $G/sitemap.xml* $G/assets/javascripts/lunr/tinyseg.js $G/assets/javascripts/lunr/wordcut.js
+          find $G/assets/javascripts/lunr/min -name 'lunr.*.min.js' ! -name 'lunr.es.min.js' ! -name 'lunr.multi.min.js' ! -name 'lunr.stemmer.support.min.js' -delete
           printf 'Guías RAID 0, 1 y 5 paso a paso\r\n\r\nAbre index.html con doble clic. Funciona sin conexión, buscador incluido.\r\nVersión en línea: https://mosqueteroweb.github.io/wikiSI/RAIDs/\r\n' > build-sin-conexion/Guias-RAID/LEEME.txt
           mkdir -p site/RAIDs/descargas
           (cd build-sin-conexion && zip -qr9 ../site/RAIDs/descargas/guias-raid-sin-conexion.zip Guias-RAID)
