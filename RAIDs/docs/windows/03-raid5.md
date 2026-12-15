@@ -6,6 +6,8 @@ tipo: "ejercicio"
 publicar: true
 fuentes:
   - "https://learn.microsoft.com/es-es/windows-server/storage/storage-spaces/overview"
+  - "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/manage-disks-standalone-storage-spaces"
+  - "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn782852(v=ws.11)"
 ultima_revision: "2026-12-15"
 ---
 
@@ -84,7 +86,7 @@ Marca el **Disco 6** y pulsa **Agregar unidades**:
 
 ### F4 · Reparar y quitar el disco perdido
 
-En **PowerShell como administrador**, los mismos cuatro pasos que en el RAID 1 cambiando el nombre del grupo y del espacio:
+Igual que en el RAID 1, Windows no repara solo ([por qué](02-raid1.md#f4-reparar-y-quitar-el-disco-perdido-con-powershell)). En **PowerShell como administrador**, los mismos pasos cambiando el nombre del grupo y del espacio: localizar el disco perdido, retirarlo, reparar, quitarlo y comprobar:
 
 ```powershell
 $p = Get-PhysicalDisk -StoragePool (Get-StoragePool 'Grupo RAID5') | Where OperationalStatus -eq 'Lost Communication'

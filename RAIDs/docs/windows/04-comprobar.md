@@ -90,7 +90,7 @@ El fichero queda en **G:** con su tamaño (1 KB):
 
 ## Paso 6 · Estado final
 
-Tras la [simulación de fallos](02-raid1.md#simulacion-de-fallo-y-reparacion) y otro reinicio, las tres unidades siguen igual, con sus datos:
+Después de la [simulación de fallos y la reparación](02-raid1.md#simulacion-de-fallo-y-reparacion), las tres unidades siguen igual, con sus datos:
 
 ![Este equipo al final: E:, F: y G: con sus datos](../img/windows/F14-este-equipo-final.png)
 

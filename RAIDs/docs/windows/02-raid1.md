@@ -6,6 +6,8 @@ tipo: "ejercicio"
 publicar: true
 fuentes:
   - "https://learn.microsoft.com/es-es/windows-server/storage/storage-spaces/overview"
+  - "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/manage-disks-standalone-storage-spaces"
+  - "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn782852(v=ws.11)"
 ultima_revision: "2026-12-15"
 ---
 
@@ -85,9 +87,23 @@ Arranca, abre **Espacios de almacenamiento** y pulsa **Cambiar configuración** 
 
 ![Agregar unidades: Disco 3 marcado, Disco 6 desmarcado](../img/windows/F05-agregar-unidad.png)
 
-### F4 · Reparar y quitar el disco perdido
+??? tip "También desde Configuración"
+    En **Configuración ▸ Sistema ▸ Almacenamiento ▸ Configuración avanzada de almacenamiento ▸ Espacios de almacenamiento**, abre el **Grupo RAID1**. El disco perdido aparece como **Advertencia, Falta**. Pulsa **Agregar un disco**:
 
-El Panel de control **no reconstruye el espejo solo** y no ofrece ningún botón para quitar un disco desconectado. Ese paso se hace con **PowerShell como administrador**: pulsa **Win + R**, escribe `powershell` y pulsa **Ctrl + Mayús + Enter**.
+    ![Grupo RAID1 en Configuración: disco con Advertencia, Falta y botón Agregar un disco](../img/windows/G04-discos-falta.png)
+
+    Marca el disco nuevo y pulsa **Agregar** (Windows pide confirmar dos veces con **Sí**):
+
+    ![Agregar discos al grupo: Disco 3 marcado](../img/windows/G05-agregar-disco.png)
+
+    El resultado es el mismo que con el Panel de control: el disco entra en el grupo, pero el espacio no se repara hasta el paso siguiente.
+
+### F4 · Reparar y quitar el disco perdido con PowerShell
+
+Con el disco nuevo en el grupo, el espacio **sigue en Resistencia reducida**: Windows no reconstruye el espejo por sí solo. Hay que decirle que el disco perdido ya no va a volver (**retirarlo**), reparar el espacio y quitar el disco del grupo. Esos tres pasos se hacen con **PowerShell como administrador**: pulsa **Win + R**, escribe `powershell` y pulsa **Ctrl + Mayús + Enter**.
+
+!!! info "¿Por qué no hay un botón para esto?"
+    Cada grupo tiene la opción `RetireMissingPhysicalDisks`, que por defecto vale **Auto**. Con ese valor, un disco que desaparece solo se marca como perdido (*Lost Communication*) y la reparación no empieza. Ni el Panel de control ni **Configuración ▸ Sistema ▸ Almacenamiento ▸ Espacios de almacenamiento** permiten retirar o quitar un disco que ya no está conectado (solo ofrecen **Preparar para quitar** para discos que siguen conectados), y **Optimizar el uso de la unidad** no lo repara. Microsoft documenta este procedimiento con PowerShell: [reemplazar discos en Espacios de almacenamiento](https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/manage-disks-standalone-storage-spaces).
 
 Primero mira el estado. Hay dos discos en **Lost Communication** (el 3 y el 6 que desconectamos) y los espacios RAID1 y RAID5 están **Degraded**:
 
@@ -106,7 +122,7 @@ $p = Get-PhysicalDisk -StoragePool (Get-StoragePool 'Grupo RAID1') | Where Opera
 
 ![Discos del Grupo RAID1: uno en Lost Communication](../img/windows/F07-ps-discos-raid1.png)
 
-Márcalo como **retirado** y repara el espacio. Windows copia los datos del disco sano al nuevo:
+Márcalo como **retirado** y repara el espacio. Windows copia los datos del disco sano al nuevo. `Repair-VirtualDisk` espera hasta que termina (con 4 GB tarda menos de un minuto; con discos grandes, horas):
 
 ```powershell
 $p | Set-PhysicalDisk -Usage Retired
@@ -120,7 +136,7 @@ En el Panel de control, el disco viejo pasa a **Listo para quitar**:
 
 ![El disco perdido aparece como Listo para quitar](../img/windows/F09-listo-para-quitar.png)
 
-Quítalo del grupo:
+Quítalo del grupo (en el Panel de control no aparece ningún enlace **Quitar** para él):
 
 ```powershell
 Remove-PhysicalDisk -PhysicalDisks $p -StoragePoolFriendlyName 'Grupo RAID1' -Confirm:$false

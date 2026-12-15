@@ -48,7 +48,7 @@ Windows pregunta si quieres **inicializar** los discos nuevos. Deja marcados tod
 
 ![Inicializar disco: discos 1 a 7 marcados y GPT](../img/windows/X02-diskmgmt.png)
 
-Los discos 1 a 7 aparecen como **No asignado**, de unos 4,98 GB. **No crees volúmenes aquí**: Espacios de almacenamiento solo acepta discos sin particiones.
+Los discos 1 a 7 aparecen como **No asignado**, de unos 4,98 GB. **No crees volúmenes aquí**: los discos tienen que llegar vacíos a Espacios de almacenamiento.
 
 ![Administración de discos: discos 1, 2 y 3 en línea y sin asignar](../img/windows/X03-discos-gpt.png)
 
