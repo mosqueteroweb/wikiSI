@@ -16,3 +16,4 @@ __pycache__/
 
 # Reglas locales del agente
 AGENTS.md
+build-sin-conexion/

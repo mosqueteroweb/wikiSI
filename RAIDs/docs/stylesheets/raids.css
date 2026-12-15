@@ -426,3 +426,7 @@ body { -webkit-font-smoothing: antialiased; }
   .rd-branch::before { top: .55rem; left: calc(-.9rem - 2px); width: .9rem; height: 2px; }
   .rd-branch { min-width: 0; }
 }
+
+.rd-hero__offline { margin: 1.1rem 0 0; font-size: .68rem; color: var(--rd-suave); max-width: 46ch; }
+.rd-hero__offline a { font-weight: 600; }
+.rd-hero__offline code { font-size: .95em; }

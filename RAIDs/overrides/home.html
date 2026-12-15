@@ -12,9 +12,15 @@
         Linux por comandos, Linux con Webmin y Windows 11.
       </p>
       <p class="rd-hero__start">
-        <a class="rd-btn rd-btn--solid" href="{{ 'preparacion-virtualbox/' | url }}">Preparar la VM y los 7 discos</a>
+        <a class="rd-btn rd-btn--solid" href="{{ ('preparacion-virtualbox/' if config.use_directory_urls else 'preparacion-virtualbox.html') | url }}">Preparar la VM y los 7 discos</a>
         <a class="rd-btn" href="#escenarios">Elegir escenario</a>
       </p>
+      {%- if config.use_directory_urls %}
+      <p class="rd-hero__offline">
+        <a href="{{ 'descargas/guias-raid-sin-conexion.zip' | url }}" download>Descargar para usar sin conexión</a>
+        (ZIP, unos 20 MB: descomprímelo y abre <code>index.html</code> con doble clic)
+      </p>
+      {%- endif %}
     </div>
 
     <figure class="rd-disks" data-estado="sano">
